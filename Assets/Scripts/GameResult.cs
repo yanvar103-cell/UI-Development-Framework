@@ -17,6 +17,7 @@ public static class GameResult
     {
         SaveCommon(gameName, "Score", won);
         PlayerPrefs.SetInt(LastScoreKey, score);
+        PlayerPrefs.SetInt("LastScore_" + gameName, score);   // per-game, for ChooseGame screen
 
         string bestKey = "BestScore_" + gameName;
         if (score > PlayerPrefs.GetInt(bestKey, 0))
@@ -30,6 +31,7 @@ public static class GameResult
     {
         SaveCommon(gameName, "Time", won);
         PlayerPrefs.SetFloat(LastTimeKey, seconds);
+        PlayerPrefs.SetFloat("LastTime_" + gameName, seconds);   // per-game, for ChooseGame screen
 
         // Only a WIN can set a best time (losing fast shouldn't count)
         string bestKey = "BestTime_" + gameName;
@@ -39,14 +41,26 @@ public static class GameResult
         SaveAndShowResult();
     }
 
-    static void SaveCommon(string gameName, string type, bool won)
+    private static void SaveCommon(string gameName, string type, bool won)
     {
         PlayerPrefs.SetString(LastGameKey, gameName);
         PlayerPrefs.SetString(ResultTypeKey, type);
         PlayerPrefs.SetInt(WonKey, won ? 1 : 0);   // PlayerPrefs has no bool, so use 1/0
+
+        // Per-game copies, so each game keeps its own "last game" stats
+        PlayerPrefs.SetInt("Played_" + gameName, 1);
+        PlayerPrefs.SetInt("LastWon_" + gameName, won ? 1 : 0);
     }
 
-    static void SaveAndShowResult()
+    // Shared helper: 75.3 seconds -> "01:15.30"
+    public static string FormatTime(float t)
+    {
+        int minutes = (int)(t / 60);
+        float seconds = t % 60;
+        return minutes.ToString("00") + ":" + seconds.ToString("00.00");
+    }
+
+    private static void SaveAndShowResult()
     {
         PlayerPrefs.Save();
         SceneManager.LoadScene("ResultScreen");

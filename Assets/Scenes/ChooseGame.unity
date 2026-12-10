@@ -306,6 +306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 226686807}
   - component: {fileID: 226686809}
+  - component: {fileID: 226686810}
   - component: {fileID: 226686808}
   m_Layer: 5
   m_Name: GameStats_tmp
@@ -431,6 +432,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226686806}
   m_CullTransparentMesh: 1
+--- !u!114 &226686810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226686806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5ece4c89009fb64dbd8bb615c7468f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gameName: Game1
+  _isTimeGame: 0
 --- !u!1 &314953597
 GameObject:
   m_ObjectHideFlags: 0
@@ -1363,6 +1378,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1401355355}
   - component: {fileID: 1401355357}
+  - component: {fileID: 1401355358}
   - component: {fileID: 1401355356}
   m_Layer: 5
   m_Name: GameStats_tmp
@@ -1488,6 +1504,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1401355354}
   m_CullTransparentMesh: 1
+--- !u!114 &1401355358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401355354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5ece4c89009fb64dbd8bb615c7468f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gameName: Game3
+  _isTimeGame: 0
 --- !u!1 &1768940689
 GameObject:
   m_ObjectHideFlags: 0
@@ -1766,6 +1796,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1816463997}
   - component: {fileID: 1816463999}
+  - component: {fileID: 1816464000}
   - component: {fileID: 1816463998}
   m_Layer: 5
   m_Name: GameStats_tmp
@@ -1891,6 +1922,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1816463996}
   m_CullTransparentMesh: 1
+--- !u!114 &1816464000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816463996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5ece4c89009fb64dbd8bb615c7468f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gameName: Game2
+  _isTimeGame: 0
 --- !u!1 &2013070335
 GameObject:
   m_ObjectHideFlags: 0
