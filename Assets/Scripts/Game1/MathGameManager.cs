@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -34,6 +35,14 @@ public class MathGameManager : MonoBehaviour
     [SerializeField] private bool _useDivision = true;
     [SerializeField] private int _maxMultiplyNumber = 10;       // × and ÷ use smaller numbers
 
+    [Header("Sounds (all optional)")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _correctSound;
+    [SerializeField] private AudioClip _wrongSound;
+    [SerializeField] private AudioClip _winSound;
+    [SerializeField] private AudioClip _loseSound;
+    [SerializeField] private float _endDelay = 1f;              // wait before result screen (lets end sound play)
+
     private int _correctAnswer;
     private int _score;
     private float _timeLeft;
@@ -55,7 +64,7 @@ public class MathGameManager : MonoBehaviour
         if (_timeLeft <= 0f)
         {
             _timeLeft = 0f;
-            EndGame();
+            StartCoroutine(EndGame());
         }
         UpdateHUD();
     }
@@ -68,11 +77,13 @@ public class MathGameManager : MonoBehaviour
         if (value == _correctAnswer)
         {
             _score++;
+            PlaySound(_correctSound);
             NewProblem();
             UpdateHUD();
             return true;
         }
 
+        PlaySound(_wrongSound);
         _timeLeft -= _wrongPenaltySeconds;
         UpdateHUD();
         return false;
@@ -133,6 +144,7 @@ public class MathGameManager : MonoBehaviour
         while (values.Count < _answers.Length && safety < 1000)
         {
             safety++; //while loop can run max 1000 times
+            // +1 because Random.Range with ints never returns the max value
             int wrong = _correctAnswer + Random.Range(-_wrongAnswerRange, _wrongAnswerRange + 1);
             if (wrong >= 0 && !values.Contains(wrong))
                 values.Add(wrong);
@@ -179,9 +191,21 @@ public class MathGameManager : MonoBehaviour
         _timerText.text = Mathf.CeilToInt(_timeLeft).ToString();
     }
 
-    private void EndGame()
+    private IEnumerator EndGame()
     {
-        _finished = true;
-        GameResult.Finish("Game1", _score, _score >= _winScore);
+        _finished = true;                    // stops the timer and answer checks
+        bool won = _score >= _winScore;
+        PlaySound(won ? _winSound : _loseSound);
+
+        // Wait so the sound can play; loading a scene would cut it off
+        yield return new WaitForSeconds(_endDelay);
+
+        GameResult.Finish("Game1", _score, won);
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (_audioSource != null && clip != null)
+            _audioSource.PlayOneShot(clip, VolumeSettings.SfxVolume);   // uses the volume from Settings
     }
 }

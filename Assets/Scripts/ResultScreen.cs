@@ -9,28 +9,28 @@ public class ResultScreen : MonoBehaviour
 
     private void Start()
     {
-        string game = PlayerPrefs.GetString(GameResult.LastGameKey, "Unknown");
-        string type = PlayerPrefs.GetString(GameResult.ResultTypeKey, "Score");
-        bool won = PlayerPrefs.GetInt(GameResult.WonKey, 0) == 1;
+        string game = PlayerPrefs.GetString(ProfileManager.Key(GameResult.LastGameKey), "Unknown");
+        string type = PlayerPrefs.GetString(ProfileManager.Key(GameResult.ResultTypeKey), "Score");
+        bool won = PlayerPrefs.GetInt(ProfileManager.Key(GameResult.WonKey), 0) == 1;
 
         string resultLine;
         string bestLine;
 
         if (type == "Time")
         {
-            float time = PlayerPrefs.GetFloat(GameResult.LastTimeKey, 0f);
+            float time = PlayerPrefs.GetFloat(ProfileManager.Key(GameResult.LastTimeKey), 0f);
             resultLine = "Your time: " + GameResult.FormatTime(time);
 
-            string bestKey = "BestTime_" + game;
+            string bestKey = ProfileManager.Key("BestTime_" + game);
             bestLine = PlayerPrefs.HasKey(bestKey)
                 ? "Best time: " + GameResult.FormatTime(PlayerPrefs.GetFloat(bestKey))
                 : "Best time: --";
         }
         else
         {
-            int score = PlayerPrefs.GetInt(GameResult.LastScoreKey, 0);
+            int score = PlayerPrefs.GetInt(ProfileManager.Key(GameResult.LastScoreKey), 0);
             resultLine = "Your score: " + score;
-            bestLine = "Best score: " + PlayerPrefs.GetInt("BestScore_" + game, 0);
+            bestLine = "Best score: " + PlayerPrefs.GetInt(ProfileManager.Key("BestScore_" + game), 0);
         }
 
         // \n = new line, so everything fits in ONE text object
