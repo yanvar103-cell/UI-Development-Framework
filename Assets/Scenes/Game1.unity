@@ -334,7 +334,7 @@ MonoBehaviour:
   _wrongSound: {fileID: 8300000, guid: 5c33d02964f27524dafeb360d4f4f1ff, type: 3}
   _winSound: {fileID: 8300000, guid: 1ec4cff9f20b5af4f99b6a73d927f584, type: 3}
   _loseSound: {fileID: 8300000, guid: 67fa6f16faa2b5a42a23ca918d0831b4, type: 3}
-  _endDelay: 1
+  _endDelay: 3
 --- !u!82 &135639088
 AudioSource:
   m_ObjectHideFlags: 0

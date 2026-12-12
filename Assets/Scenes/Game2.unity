@@ -1471,7 +1471,7 @@ MonoBehaviour:
   _instructionText: {fileID: 533821495}
   _timeLimit: 120
   _mismatchDelay: 0.8
-  _endDelay: 1
+  _endDelay: 3
   _audioSource: {fileID: 2091280440}
   _flipSound: {fileID: 8300000, guid: 684498852619df64e985c8277ab98f03, type: 3}
   _matchSound: {fileID: 8300000, guid: 51c45e641f4c41442a53a876b76de4a6, type: 3}

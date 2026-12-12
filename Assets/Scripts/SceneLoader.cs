@@ -6,10 +6,11 @@ using UnityEngine.SceneManagement;
 public class SceneLoader : MonoBehaviour
 {
     // Generic: type the scene name in the Button's OnClick field
-    public void LoadScene(string sceneName)
+    /*public void LoadScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
     }
+    */
 
     // Shortcuts, so you don't have to type names on every button
     public void LoadTitle() { SceneManager.LoadScene("TitleScreen"); }

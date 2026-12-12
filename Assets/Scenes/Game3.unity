@@ -1049,7 +1049,7 @@ MonoBehaviour:
   _rotationsText: {fileID: 948978590}
   _instructionText: {fileID: 1793149100}
   _timeLimit: 90
-  _endDelay: 1
+  _endDelay: 3
   _audioSource: {fileID: 1372166224}
   _rotateSound: {fileID: 8300000, guid: fa534465eb7b8ea48850e87523e7598d, type: 3}
   _flowSound: {fileID: 8300000, guid: f6404d03303becc44a8e015ac0a19dd6, type: 3}

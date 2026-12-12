@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Put this on a Button (or on your Button PREFAB) and assign a click sound.
-// Works together with NavigationButton or normal OnClick - no OnClick setup needed.
 [RequireComponent(typeof(Button))]
 public class ButtonClickSound : MonoBehaviour
 {

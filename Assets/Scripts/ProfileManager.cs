@@ -13,12 +13,12 @@ public static class ProfileManager
 
     public static string CurrentProfile
     {
-        get { return PlayerPrefs.GetString(CurrentProfileKey, DefaultProfile); }
+        get { return PlayerPrefs.GetString(CurrentProfileKey, DefaultProfile); }//Read the saved text under the key "CurrentProfile". If nothing is saved yet, return "Guest"
     }
 
     public static string Key(string key)
     {
-        return KeyFor(CurrentProfile, key);
+        return KeyFor(CurrentProfile, key);//KeyFor joins the three parts: profile name + _ + key
     }
 
     // Same as Key(), but for any profile (used when deleting a profile that isn't active)
