@@ -14,9 +14,12 @@ public class ProfileScreen : MonoBehaviour
     [SerializeField] private TMP_Text _statusText;
     [SerializeField] private int _maxNameLength = 12;
 
+    private string _pendingDelete = "";   // profile waiting for the 2nd Delete click (confirmation)
+
     private void Start()
     {
         _nameInput.characterLimit = _maxNameLength;
+        _profileDropdown.onValueChanged.AddListener(OnDropdownChanged);
         RefreshUI();
         _statusText.text = "";
     }
@@ -64,8 +67,41 @@ public class ProfileScreen : MonoBehaviour
         RefreshUI();
     }
 
+    // PUBLIC: Delete button. Needs TWO clicks, so a profile isn't deleted by accident.
+    public void OnDeleteClicked()
+    {
+        if (_profileDropdown.options.Count == 0)
+        {
+            _statusText.text = "No saved profiles to delete.";
+            return;
+        }
+
+        string name = _profileDropdown.options[_profileDropdown.value].text;
+
+        // 1st click: ask for confirmation
+        if (_pendingDelete != name)
+        {
+            _pendingDelete = name;
+            _statusText.text = "Delete \"" + name + "\" and all its stats? Press Delete again to confirm.";
+            return;
+        }
+
+        // 2nd click on the same profile: delete it
+        ProfileManager.DeleteProfile(name);
+        _pendingDelete = "";
+        _statusText.text = "Profile \"" + name + "\" deleted.";
+        RefreshUI();
+    }
+
+    // Choosing another profile in the dropdown cancels a waiting delete
+    private void OnDropdownChanged(int index)
+    {
+        _pendingDelete = "";
+    }
+
     private void RefreshUI()
     {
+        _pendingDelete = "";   // any change cancels a waiting delete
         List<string> profiles = ProfileManager.GetProfiles();
 
         _profileDropdown.ClearOptions();

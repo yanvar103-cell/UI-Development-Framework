@@ -13,6 +13,9 @@ public static class GameResult
     public const string LastTimeKey  = "LastTime";
     public const string WonKey       = "Won";
 
+    // Every game that saves stats. Add a new game's name here if you make more games!
+    private static readonly string[] GameNames = { "Game1", "Game2", "Game3" };
+
     // Higher score = better
     public static void Finish(string gameName, int score, bool won)
     {
@@ -51,6 +54,29 @@ public static class GameResult
         // Per-game copies, so each game keeps its own "last game" stats
         PlayerPrefs.SetInt(ProfileManager.Key("Played_" + gameName), 1);
         PlayerPrefs.SetInt(ProfileManager.Key("LastWon_" + gameName), won ? 1 : 0);
+    }
+
+    // Deletes every stat of one profile.
+    // PlayerPrefs can't list its keys, so we delete each key we know we save.
+    public static void DeleteStats(string profile)
+    {
+        // "Last game" keys
+        PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, LastGameKey));
+        PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, ResultTypeKey));
+        PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, LastScoreKey));
+        PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, LastTimeKey));
+        PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, WonKey));
+
+        // Per-game keys
+        foreach (string game in GameNames)
+        {
+            PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, "Played_" + game));
+            PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, "LastWon_" + game));
+            PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, "LastScore_" + game));
+            PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, "LastTime_" + game));
+            PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, "BestScore_" + game));
+            PlayerPrefs.DeleteKey(ProfileManager.KeyFor(profile, "BestTime_" + game));
+        }
     }
 
     // Shared helper: 75.3 seconds -> "01:15.30"

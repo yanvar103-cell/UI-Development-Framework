@@ -18,7 +18,13 @@ public static class ProfileManager
 
     public static string Key(string key)
     {
-        return CurrentProfile + "_" + key;
+        return KeyFor(CurrentProfile, key);
+    }
+
+    // Same as Key(), but for any profile (used when deleting a profile that isn't active)
+    public static string KeyFor(string profile, string key)
+    {
+        return profile + "_" + key;
     }
 
     // PlayerPrefs can't store a list, so names are saved in ONE string with commas
@@ -51,6 +57,22 @@ public static class ProfileManager
     public static void LoadProfile(string name)
     {
         PlayerPrefs.SetString(CurrentProfileKey, name);
+        PlayerPrefs.Save();
+    }
+
+    // Removes a profile from the list and deletes all its stats.
+    // If it was the active profile, the game switches back to Guest.
+    public static void DeleteProfile(string name)
+    {
+        List<string> profiles = GetProfiles();
+        profiles.Remove(name);
+        PlayerPrefs.SetString(ProfileListKey, string.Join(",", profiles));
+
+        GameResult.DeleteStats(name);
+
+        if (CurrentProfile == name)
+            PlayerPrefs.SetString(CurrentProfileKey, DefaultProfile);
+
         PlayerPrefs.Save();
     }
 }
